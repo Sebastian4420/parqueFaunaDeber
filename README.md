@@ -4,7 +4,9 @@
   <h3 style="margin-top: 10px;">Sistema de gestión de un parque de fauna</h3>
 </div>
 
-> **Estudiantes:** Melva Patricia Suarez C. · Sebastián Tobar  
+> **Estudiantes:**   
+> Melva P Suarez C. ·   
+> Sebastián Tobar  
 > **Asignatura:** Programación Orientada a Objetos  
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)
 
@@ -137,7 +139,7 @@ parqueFaunaDeber/
 classDiagram
     direction LR
 
-    %% ===== INTERFACES =====
+%% ===== INTERFACES =====
     class Volador {
         <<interface>>
         +volar() void
@@ -163,7 +165,7 @@ classDiagram
         +bucear() void
     }
 
-    %% ===== CLASE BASE =====
+%% ===== CLASE BASE =====
     class Animal {
         <<abstract>>
         -int id
@@ -205,7 +207,7 @@ classDiagram
         #gastarEnergia(int costo) boolean
     }
 
-    %% ===== ABSTRACTAS INTERMEDIAS =====
+%% ===== ABSTRACTAS INTERMEDIAS =====
     class Mamifero {
         <<abstract>>
         -String tipoPelaje
@@ -237,7 +239,7 @@ classDiagram
         +setNumeroBrazos(int numeroBrazos) void
     }
 
-    %% ===== CLASES CONCRETAS =====
+%% ===== CLASES CONCRETAS =====
     class Pato {
         +emitirSonido() void
         +obtenerTipoAnimal() String
@@ -436,7 +438,7 @@ classDiagram
         +bucear() void
     }
 
-    %% ===== SERVICIO Y PUNTO DE ENTRADA =====
+%% ===== SERVICIO Y PUNTO DE ENTRADA =====
     class ParqueFauna {
         -ArrayList~Animal~ animales
         -HashMap~Integer,Animal~ animalesPorId
@@ -462,7 +464,7 @@ classDiagram
         +main(String[] args) void$
     }
 
-    %% ===== HERENCIA =====
+%% ===== HERENCIA =====
     Animal <|-- Mamifero
     Animal <|-- Ave
     Animal <|-- Reptil
@@ -496,7 +498,7 @@ classDiagram
     Pez <|-- Tiburon
     Invertebrado <|-- Pulpo
 
-    %% ===== IMPLEMENTACION DE INTERFACES =====
+%% ===== IMPLEMENTACION DE INTERFACES =====
     Pato ..|> Volador
     Pato ..|> Nadador
     Pato ..|> Caminante
@@ -560,7 +562,7 @@ classDiagram
     Pulpo ..|> Nadador
     Pulpo ..|> Buceador
 
-    %% ===== ASOCIACIONES =====
+%% ===== ASOCIACIONES =====
     Main --> ParqueFauna : usa
     ParqueFauna o-- Animal : animales / animalesPorId
     ParqueFauna o-- Volador
@@ -839,9 +841,77 @@ El menú se mantiene activo hasta seleccionar **0. Salir**. Una opción inválid
 - **Submenú de actividades (10):** volar, nadar, caminar, trepar, correr o bucear; solicita el ID y comprueba que el animal exista, que implemente la interfaz correspondiente (p. ej., un elefante no puede volar) y que tenga energía suficiente; `0` regresa.
 - **Estadísticas (15):** total de animales, número por tipo y por capacidad, animales con una, dos o tres o más capacidades, promedio de edad, peso y energía, animal de mayor peso y de mayor edad, animales con energía inferior a 20 y total de alimentaciones.
 
+## 11. Pruebas de funcionamiento
+
+El detalle completo (procedimiento, resultado esperado y espacio para la captura de cada caso) está en [`documentacion/pruebas.md`](documentacion/pruebas.md). Las capturas de la ejecución se guardan en `documentacion/capturas/` como `captura_01.png` … `captura_16.png`.
+
+| N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
+|:---:|---|---|---|:---:|
+| 1 | Registrar animal válido | Registro exitoso | *[Captura 1](documentacion/capturas/captura_01.png)* | ☐ |
+| 2 | ID existente | Rechazado | *[Captura 2](documentacion/capturas/captura_02.png)* | ☐ |
+| 3 | Edad negativa | Rechazada | *[Captura 3](documentacion/capturas/captura_03.png)* | ☐ |
+| 4 | Peso negativo | Rechazado | *[Captura 4](documentacion/capturas/captura_04.png)* | ☐ |
+| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5](documentacion/capturas/captura_05.png)* | ☐ |
+| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6](documentacion/capturas/captura_06.png)* | ☐ |
+| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7](documentacion/capturas/captura_07.png)* | ☐ |
+| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8](documentacion/capturas/captura_08.png)* | ☐ |
+| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9](documentacion/capturas/captura_09.png)* | ☐ |
+| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10](documentacion/capturas/captura_10.png)* | ☐ |
+| 11 | Duplicar animal | Objeto independiente | *[Captura 11](documentacion/capturas/captura_11.png)* | ☐ |
+| 12 | Modificar copia | Original sin cambios | *[Captura 12](documentacion/capturas/captura_12.png)* | ☐ |
+| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13](documentacion/capturas/captura_13.png)* | ☐ |
+| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14](documentacion/capturas/captura_14.png)* | ☐ |
+| 15 | Estadísticas sin animales | Sin errores | *[Captura 15](documentacion/capturas/captura_15.png)* | ☐ |
+| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16](documentacion/capturas/captura_16.png)* | ☐ |
+
+---
+
+## 12. Preguntas de análisis
+
+**1. ¿Qué ventajas proporciona la herencia multinivel?**
+
+**2. ¿Por qué las capacidades son interfaces?**
+
+**3. ¿Qué diferencia existe entre `extends` e `implements`?**
+
+**4. ¿Por qué un animal puede pertenecer a varias colecciones?**
+
+**5. ¿Qué ventaja proporciona el retorno covariante?**
+
+**6. ¿Por qué usar `instanceof` antes de un casting?**
+
+**7. ¿Qué ventajas ofrece `HashMap` frente a `ArrayList` al buscar por ID?**
+
+**8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?**
+
+---
+
+## 13. Aportes de cada integrante
+
+El trabajo se realizó en pareja y cada integrante realizó sus propios commits en el repositorio.
+
+| Integrante | Aportes |
+|---|---|
+| **Melva Patricia Suarez C.** | Estructura README completo. Clases abstractas intermedias completas: `Mamifero`, `Ave`, `Reptil`, `Pez` e `Invertebrado`. Clases concretas del paquete `modelo`: Águila, Avestruz, Cisne, Cocodrilo, Delfín, Elefante, Flamenco, Foca, Ganso, Guepardo, Hipopótamo, Jaguar, Koala, Lagarto, Lobo y Loro. Carpeta `documentacion` completa: `matriz_capacidades.csv` completo y `pruebas.md` con los parámetros de cada caso. Diagrama UML. |
+| **Sebastián Tobar** | Estructura del proyecto (paquetes e interfaces de `contratos`), clase abstracta principal `Animal`, clase `ParqueFauna` del paquete `servicios` y una parte de `Main`. Resto de clases concretas: Mono, Murciélago, Nutria, Orca, Pato, Pelícano, Perro, Pingüino, Pulpo, Tiburón y Tortuga terrestre. Capturas de la ejecución de las 16 pruebas. |
+
+> Las preguntas señaladas en la actividad se contestaron conjuntamente con los resultados obtenidos de forma equitativa.   
+> El historial de commits del repositorio permite verificar los cambios y aportes de cada integrante: [https://github.com/Sebastian4420/parqueFaunaDeber](https://github.com/Sebastian4420/parqueFaunaDeber).
+
+## 14. Conclusiones
+
+- La herencia multinivel (`Animal` → clase intermedia → especie) evitó repetir atributos y validaciones en 27 clases concretas.
+- Separar las capacidades en seis interfaces permitió modelar animales muy distintos sin métodos vacíos y clasificarlos automáticamente en colecciones con `instanceof` y casting.
+- Combinar `ArrayList` y `HashMap` dio recorridos ordenados y búsquedas rápidas por ID, siempre que las colecciones se mantengan sincronizadas al registrar, eliminar o duplicar.
+- Validar en los setters y en `ParqueFauna` (IDs únicos, energía suficiente, capacidades soportadas) hizo que el menú rechazara los datos incorrectos sin que el programa se detenga.
+- La separación en paquetes `app`, `contratos`, `modelo` y `servicios`, junto con el trabajo en pareja y commits independientes, facilita ampliar el parque con nuevas especies.
 
 ---
 
 > ***Autores:** Melva Suarez · Sebastián Tobar*  
 > ***Link del repositorio:** [Parque Fauna](https://github.com/Sebastian4420/parqueFaunaDeber)*  
-> El proyecto académico fue desarrollado con fines educativos como actividad de implementación de los pilares de la Programación Orientada a Objetos en Java.
+>***Link del repositorio:*** [Parque Fauna](https://github.com/Sebastian4420/parqueFaunaDeber)
+
+> El proyecto académico fue desarrollado con fines educativos como actividad de implementación de
+> encapsulamiento, constructores, sobrecarga, sobrescritura, herencia simple y multinivel, clases abstractas,
+> retorno covariante, interfaces múltiples, polimorfismo, casting, `instanceof`, `ArrayList`, `HashMap` y paquetes.
