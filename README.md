@@ -5,8 +5,8 @@
 </div>
 
 > **Estudiantes:**   
-> Melva P Suarez C. ·   
-> Sebastián Tobar  
+> Sebastián Tobar   
+> Melva P Suarez C. ·  
 > **Asignatura:** Programación Orientada a Objetos  
 > **Lenguaje:** Java (JDK 21 o superior · probado en JDK 21)
 
@@ -908,9 +908,10 @@ El trabajo se realizó en pareja y cada integrante realizó sus propios commits 
 
 ---
 
-> ***Autores:** Melva Suarez · Sebastián Tobar*  
-> ***Link del repositorio:** [Parque Fauna](https://github.com/Sebastian4420/parqueFaunaDeber)*  
->***Link del repositorio:*** [Parque Fauna](https://github.com/Sebastian4420/parqueFaunaDeber)
+> ***Autores:***  
+> *Sebastián Tobar*  
+> *Melva Suarez*   
+> ***Link del repositorio:** [Parque Fauna](https://github.com/Sebastian4420/parqueFaunaDeber)*
 
 > El proyecto académico fue desarrollado con fines educativos como actividad de implementación de
 > encapsulamiento, constructores, sobrecarga, sobrescritura, herencia simple y multinivel, clases abstractas,
