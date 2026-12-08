@@ -1,48 +1,37 @@
 package modelo;
 
-import contratos.*;
+import contratos.Nadador;
+import contratos.Caminante;
 
-public class Cocodrilo extends Reptil implements Nadador, Caminante, Buceador {
+public class Cocodrilo extends Reptil implements Nadador, Caminante {
 
-    public Cocodrilo(int id, String nombre, int edad, double peso, int energia, String habitat, double temperaturaCorporal) {
-        super(id, nombre, edad, peso, energia, habitat, temperaturaCorporal);
+    public Cocodrilo(int id, String nombre, int edad, double peso, int energia, String habitat) {
+        super(id, nombre, edad, peso, energia, habitat, 30.0);
     }
 
     @Override
     public void emitirSonido() {
-        System.out.println(getNombre() + " emite un rugido gutural.");
-    }
-
-    @Override
-    public String obtenerTipoAnimal() {
-        return "Reptil";
-    }
-
-    @Override
-    public Cocodrilo copia() {
-        Cocodrilo copia = new Cocodrilo(getId(), getNombre(), getEdad(), getPeso(), getEnergia(), getHabitat(), getTemperaturaCorporal());
-        copia.setCantidadAlimentos(getCantidadAlimentos());
-        return copia;
+        System.out.println(getNombre() + " (Cocodrilo) dice: Grrrr");
     }
 
     @Override
     public void nadar() {
         if (gastarEnergia(COSTO_NADAR)) {
-            System.out.println(getNombre() + " está nadando.");
+            System.out.println(getNombre() + " nada. Energía: " + getEnergia());
         }
     }
 
     @Override
     public void caminar() {
         if (gastarEnergia(COSTO_CAMINAR)) {
-            System.out.println(getNombre() + " está caminando.");
+            System.out.println(getNombre() + " camina. Energía: " + getEnergia());
         }
     }
-
     @Override
-    public void bucear() {
-        if (gastarEnergia(COSTO_BUCEAR)) {
-            System.out.println(getNombre() + " está buceando.");
-        }
+    public Cocodrilo copia() {
+        Cocodrilo c = new Cocodrilo(getId(), getNombre(), getEdad(), getPeso(), getEnergia(), getHabitat());
+        c.setTemperaturaCorporal(getTemperaturaCorporal());
+        c.setCantidadAlimentos(getCantidadAlimentos());
+        return c;
     }
 }

@@ -1,6 +1,7 @@
 package modelo;
 
 public abstract class Pez extends Animal {
+
     private String tipoAgua;
 
     public Pez(int id, String nombre, int edad, double peso, int energia, String habitat, String tipoAgua) {
@@ -8,16 +9,17 @@ public abstract class Pez extends Animal {
         setTipoAgua(tipoAgua);
     }
 
-    public String getTipoAgua() {
-        return tipoAgua;
-    }
+    public String getTipoAgua() { return tipoAgua; }
 
     public void setTipoAgua(String tipoAgua) {
         if (tipoAgua == null || tipoAgua.trim().isEmpty()) {
             throw new IllegalArgumentException("El tipo de agua no puede estar vacío.");
         }
-        this.tipoAgua = tipoAgua.trim();
+        this.tipoAgua = tipoAgua;
     }
+
+    @Override
+    public String obtenerTipoAnimal() { return "Pez"; }
 
     @Override
     public void mostrarInformacion() {

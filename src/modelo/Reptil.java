@@ -1,6 +1,7 @@
 package modelo;
 
 public abstract class Reptil extends Animal {
+
     private double temperaturaCorporal;
 
     public Reptil(int id, String nombre, int edad, double peso, int energia, String habitat, double temperaturaCorporal) {
@@ -8,16 +9,17 @@ public abstract class Reptil extends Animal {
         setTemperaturaCorporal(temperaturaCorporal);
     }
 
-    public double getTemperaturaCorporal() {
-        return temperaturaCorporal;
-    }
+    public double getTemperaturaCorporal() { return temperaturaCorporal; }
 
     public void setTemperaturaCorporal(double temperaturaCorporal) {
-        if (temperaturaCorporal < -50 || temperaturaCorporal > 60) {
-            throw new IllegalArgumentException("La temperatura corporal debe estar entre -50 y 60 °C.");
+        if (temperaturaCorporal <= 0) {
+            throw new IllegalArgumentException("La temperatura corporal debe ser mayor que cero.");
         }
         this.temperaturaCorporal = temperaturaCorporal;
     }
+
+    @Override
+    public String obtenerTipoAnimal() { return "Reptil"; }
 
     @Override
     public void mostrarInformacion() {

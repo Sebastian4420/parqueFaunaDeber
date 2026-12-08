@@ -1,27 +1,29 @@
 package modelo;
 
 public abstract class Invertebrado extends Animal {
-    private int numeroBrazos;
 
-    public Invertebrado(int id, String nombre, int edad, double peso, int energia, String habitat, int numeroBrazos) {
+    private String tipoCuerpo;
+
+    public Invertebrado(int id, String nombre, int edad, double peso, int energia, String habitat, String tipoCuerpo) {
         super(id, nombre, edad, peso, energia, habitat);
-        setNumeroBrazos(numeroBrazos);
+        setTipoCuerpo(tipoCuerpo);
     }
 
-    public int getNumeroBrazos() {
-        return numeroBrazos;
-    }
+    public String getTipoCuerpo() { return tipoCuerpo; }
 
-    public void setNumeroBrazos(int numeroBrazos) {
-        if (numeroBrazos <= 0) {
-            throw new IllegalArgumentException("El número de brazos debe ser positivo.");
+    public void setTipoCuerpo(String tipoCuerpo) {
+        if (tipoCuerpo == null || tipoCuerpo.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de cuerpo no puede estar vacío.");
         }
-        this.numeroBrazos = numeroBrazos;
+        this.tipoCuerpo = tipoCuerpo;
     }
+
+    @Override
+    public String obtenerTipoAnimal() { return "Invertebrado"; }
 
     @Override
     public void mostrarInformacion() {
         super.mostrarInformacion();
-        System.out.println("   Número de brazos: " + numeroBrazos);
+        System.out.println("   Tipo de cuerpo: " + tipoCuerpo);
     }
 }

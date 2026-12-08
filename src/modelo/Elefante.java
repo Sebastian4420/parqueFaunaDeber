@@ -1,41 +1,38 @@
 package modelo;
 
-import contratos.*;
+import contratos.Caminante;
+import contratos.Nadador;
 
-public class Elefante extends Mamifero implements Caminante, Corredor {
+public class Elefante extends Mamifero implements Caminante, Nadador {
 
-    public Elefante(int id, String nombre, int edad, double peso, int energia, String habitat, String tipoPelaje) {
-        super(id, nombre, edad, peso, energia, habitat, tipoPelaje);
+    public Elefante(int id, String nombre, int edad, double peso, int energia, String habitat) {
+        super(id, nombre, edad, peso, energia, habitat, "Escaso");
     }
 
     @Override
     public void emitirSonido() {
-        System.out.println(getNombre() + " emite un barrito.");
-    }
-
-    @Override
-    public String obtenerTipoAnimal() {
-        return "Mamífero";
-    }
-
-    @Override
-    public Elefante copia() {
-        Elefante copia = new Elefante(getId(), getNombre(), getEdad(), getPeso(), getEnergia(), getHabitat(), getTipoPelaje());
-        copia.setCantidadAlimentos(getCantidadAlimentos());
-        return copia;
+        System.out.println(getNombre() + " (Elefante) dice: Prrrrr (trompeta)");
     }
 
     @Override
     public void caminar() {
         if (gastarEnergia(COSTO_CAMINAR)) {
-            System.out.println(getNombre() + " está caminando.");
+            System.out.println(getNombre() + " camina. Energía: " + getEnergia());
         }
     }
 
     @Override
-    public void correr() {
-        if (gastarEnergia(COSTO_CORRER)) {
-            System.out.println(getNombre() + " está corriendo.");
+    public void nadar() {
+        if (gastarEnergia(COSTO_NADAR)) {
+            System.out.println(getNombre() + " nada. Energía: " + getEnergia());
         }
+    }
+
+    @Override
+    public Elefante copia() {
+        Elefante c = new Elefante(getId(), getNombre(), getEdad(), getPeso(), getEnergia(), getHabitat());
+        c.setTipoPelaje(getTipoPelaje());
+        c.setCantidadAlimentos(getCantidadAlimentos());
+        return c;
     }
 }

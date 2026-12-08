@@ -33,33 +33,13 @@ public abstract class Animal {
 
     public abstract Animal copia();
 
-    public int getId() {
-        return id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public int getEdad() {
-        return edad;
-    }
-
-    public double getPeso() {
-        return peso;
-    }
-
-    public int getEnergia() {
-        return energia;
-    }
-
-    public String getHabitat() {
-        return habitat;
-    }
-
-    public int getCantidadAlimentos() {
-        return cantidadAlimentos;
-    }
+    public int getId() { return id; }
+    public String getNombre() { return nombre; }
+    public int getEdad() { return edad; }
+    public double getPeso() { return peso; }
+    public int getEnergia() { return energia; }
+    public String getHabitat() { return habitat; }
+    public int getCantidadAlimentos() { return cantidadAlimentos; }
 
     public void setId(int id) {
         if (id <= 0) {
