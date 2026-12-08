@@ -845,44 +845,75 @@ El menú se mantiene activo hasta seleccionar **0. Salir**. Una opción inválid
 
 El detalle completo (procedimiento, resultado esperado y espacio para la captura de cada caso) está en [`documentacion/pruebas.md`](documentacion/pruebas.md). Las capturas de la ejecución se guardan en `documentacion/capturas/` como `captura_01.png` … `captura_16.png`.
 
-| N.º | Caso | Resultado esperado | Resultado obtenido | Estado |
-|:---:|---|---|---|:---:|
-| 1 | Registrar animal válido | Registro exitoso | *[Captura 1](documentacion/capturas/captura_01.png)* | ☐ |
-| 2 | ID existente | Rechazado | *[Captura 2](documentacion/capturas/captura_02.png)* | ☐ |
-| 3 | Edad negativa | Rechazada | *[Captura 3](documentacion/capturas/captura_03.png)* | ☐ |
-| 4 | Peso negativo | Rechazado | *[Captura 4](documentacion/capturas/captura_04.png)* | ☐ |
-| 5 | Buscar animal inexistente | Mensaje informativo | *[Captura 5](documentacion/capturas/captura_05.png)* | ☐ |
-| 6 | Pato vuela con energía 100 | Energía final 85 | *[Captura 6](documentacion/capturas/captura_06.png)* | ☐ |
-| 7 | Elefante intenta volar | Capacidad no soportada | *[Captura 7](documentacion/capturas/captura_07.png)* | ☐ |
-| 8 | Delfín nada con energía 5 | Energía insuficiente | *[Captura 8](documentacion/capturas/captura_08.png)* | ☐ |
-| 9 | Alimentar sin parámetros con energía 90 | Energía final 100 | *[Captura 9](documentacion/capturas/captura_09.png)* | ☐ |
-| 10 | Descansar 30 min con energía 80 | Energía final 100 | *[Captura 10](documentacion/capturas/captura_10.png)* | ☐ |
-| 11 | Duplicar animal | Objeto independiente | *[Captura 11](documentacion/capturas/captura_11.png)* | ☐ |
-| 12 | Modificar copia | Original sin cambios | *[Captura 12](documentacion/capturas/captura_12.png)* | ☐ |
-| 13 | Eliminar animal | Colecciones actualizadas | *[Captura 13](documentacion/capturas/captura_13.png)* | ☐ |
-| 14 | Clasificar varias capacidades | Listas correspondientes | *[Captura 14](documentacion/capturas/captura_14.png)* | ☐ |
-| 15 | Estadísticas sin animales | Sin errores | *[Captura 15](documentacion/capturas/captura_15.png)* | ☐ |
-| 16 | Opción inválida | Mensaje y retorno al menú | *[Captura 16](documentacion/capturas/captura_16.png)* | ☐ |
-
----
-
 ## 12. Preguntas de análisis
 
 **1. ¿Qué ventajas proporciona la herencia multinivel?**
 
+Permite reutilizar código y poner cada atributo en el nivel que le corresponde. 
+En el proyecto, Animal guarda lo común a todas las especies (id, nombre, edad, peso, energía, hábitat) junto con las 
+validaciones y los métodos alimentar, descansar y gastarEnergia. La clase intermedia Ave agrega solo envergaduraAlas y resuelve 
+obtenerTipoAnimal() una única vez para todas las aves. 
+Pato, Águila o Loro solo definen lo propio de su especie: sonido, capacidades y copia. 
+Si se cambia una validación en Animal, las 27 clases concretas la heredan sin modificarlas. Además, la jerarquía refleja la 
+clasificación biológica (mamíferos, aves, reptiles, peces e invertebrados) y permite tratar a cualquier especie como un Animal 
+mediante polimorfismo.
+
 **2. ¿Por qué las capacidades son interfaces?**
 
-**3. ¿Qué diferencia existe entre `extends` e `implements`?**
+Porque volar, nadar o caminar son habilidades que comparten animales de ramas distintas. 
+Un Pato (Ave) y un Murciélago (Mamífero) vuelan, pero no tienen la misma clase padre, y Java no permite heredar de más de una clase. 
+Con interfaces, cada animal combina solo las capacidades que realmente tiene:
+Pato implementa Volador, Nadador y Caminante; Jaguar implementa cuatro; Murciélago solo una. Así no hay métodos vacíos para acciones
+imposibles y ParqueFauna puede agrupar a los animales por capacidad.
+
+**3. ¿Qué diferencia existe entre extends e implements?**
+
+extends expresa herencia entre clases: la subclase recibe los atributos y métodos de una sola superclase (Pato extends Ave).
+implements indica que la clase cumple el contrato de una interfaz y está obligada a escribir sus métodos; una clase 
+puede implementar varias interfaces a la vez (Pato implements Volador, Nadador, Caminante). La herencia aporta código ya hecho,
+mientras que la interfaz solo aporta un compromiso de comportamiento.
 
 **4. ¿Por qué un animal puede pertenecer a varias colecciones?**
 
+Porque cada colección es una vista distinta de los mismos objetos y guarda referencias, no copias. Un Pato es a la vez un Animal,
+un Volador, un Nadador y un Caminante, así que ParqueFauna.registrar() lo agrega a la lista animales, al mapa animalesPorId y a 
+las listas voladores, nadadores y caminantes. Por eso, al eliminar un animal, el método eliminar() lo quita de todas esas colecciones 
+para que se mantengan sincronizadas.
+
 **5. ¿Qué ventaja proporciona el retorno covariante?**
 
-**6. ¿Por qué usar `instanceof` antes de un casting?**
+Permite que copia() de cada clase concreta devuelva su propio tipo aunque en Animal esté declarada como Animal copia(). 
+Así, Pato.copia() devuelve un Pato y quien trabaja con la clase concreta obtiene el tipo exacto sin casting. Quien trabaja con 
+Animal sigue usando el método de forma polimórfica, como hace ParqueFauna.duplicar(), que llama a original.copia() sin saber de qué 
+especie es. Además, la copia es un objeto independiente: al modificarla no se altera el original.
 
-**7. ¿Qué ventajas ofrece `HashMap` frente a `ArrayList` al buscar por ID?**
+**6. ¿Por qué usar instanceof antes de un casting?**
+
+Porque convertir un objeto a un tipo que no es lanza una ClassCastException. En ParqueFauna, antes de hacer ((Volador) 
+a).volar(), se comprueba con a instanceof Volador que el animal realmente implemente esa interfaz. Si no la implementa, 
+el programa muestra el mensaje "Capacidad no soportada" (por ejemplo, un Elefante que intenta volar) en lugar de fallar. 
+Lo mismo ocurre al clasificar los animales en las listas por capacidad.
+
+**7. ¿Qué ventajas ofrece HashMap frente a ArrayList al buscar por ID?**
+
+HashMap<Integer, Animal> encuentra un animal directamente por su clave, en tiempo prácticamente constante, con métodos 
+como get() y containsKey(). En un ArrayList habría que recorrer los animales uno por uno hasta dar con el ID, y esto 
+se vuelve más lento mientras más animales haya. En el proyecto, el mapa se usa en buscarPorId() y en existeId(), que rechaza
+los IDs repetidos al registrar. El ArrayList se conserva para mantener el orden de registro y recorrer todos los animales, como 
+al mostrarlos o al calcular las estadísticas.
 
 **8. ¿Cómo incorporar una nueva especie sin modificar las clases existentes?**
+
+Se crea una clase nueva que extienda la abstracta que corresponda (por ejemplo, Ave o Mamifero), 
+implemente las interfaces de sus capacidades y sobrescriba emitirSonido() y copia() con retorno covariante. 
+ParqueFauna no necesita cambios, porque trabaja con Animal y con las interfaces. La nueva especie se clasifica automáticamente 
+con instanceof en las listas de capacidades y en las estadísticas por tipo, ya que obtenerTipoAnimal() lo 
+hereda de su clase intermedia. Solo si se quiere registrar la nueva especie desde el teclado hay que agregar una opción 
+en la lista de especies del menú de Main. Ninguna clase del modelo ni del servicio se modifica.
+
+Una diferencia con tu versión anterior: en el repo de Sebastián el constructor de cada especie recibe seis parámetros, 
+y el atributo propio (por ejemplo, envergaduraAlas) lo fija la propia clase. Mi respuesta 1 menciona ese atributo propio 
+por categoría, lo que sigue siendo correcto.
 
 ---
 
@@ -899,12 +930,26 @@ El trabajo se realizó en pareja y cada integrante realizó sus propios commits 
 > El historial de commits del repositorio permite verificar los cambios y aportes de cada integrante: [https://github.com/Sebastian4420/parqueFaunaDeber](https://github.com/Sebastian4420/parqueFaunaDeber).
 
 ## 14. Conclusiones
+Aquí tienes la sección de conclusiones reescrita con un tono mucho más natural y directo, iniciando con la frase que solicitaste y enfocándose en los resultados prácticos de la actividad:
 
-- La herencia multinivel (`Animal` → clase intermedia → especie) evitó repetir atributos y validaciones en 27 clases concretas.
-- Separar las capacidades en seis interfaces permitió modelar animales muy distintos sin métodos vacíos y clasificarlos automáticamente en colecciones con `instanceof` y casting.
-- Combinar `ArrayList` y `HashMap` dio recorridos ordenados y búsquedas rápidas por ID, siempre que las colecciones se mantengan sincronizadas al registrar, eliminar o duplicar.
-- Validar en los setters y en `ParqueFauna` (IDs únicos, energía suficiente, capacidades soportadas) hizo que el menú rechazara los datos incorrectos sin que el programa se detenga.
-- La separación en paquetes `app`, `contratos`, `modelo` y `servicios`, junto con el trabajo en pareja y commits independientes, facilita ampliar el parque con nuevas especies.
+---
+
+## 14. Conclusiones
+
+En el proyecto de la siguiente actividad se pudo comprobar que organizar bien el código desde el principio hace que todo el sistema 
+funcione de manera mucho más sencilla. Al separar las habilidades en seis interfaces, logramos crear animales muy distintos sin llenar
+el código de métodos vacíos. Esto fue clave para que el sistema clasificara a los animales de forma automática (usando `instanceof` y 
+casting) de manera limpia y sin errores. Además, usar herencia en varios 
+niveles nos ahorró muchísimo trabajo, ya que evitó que tuviéramos que repetir atributos y validaciones en cada una de las 27 especies.
+
+Por otro lado, juntar `ArrayList` y `HashMap` fue una gran decisión para manejar la información. 
+Las listas nos ayudaron a mostrar los datos de forma ordenada en la consola, mientras que el `HashMap` 
+hizo que buscar un animal por su ID fuera casi instantáneo. Para que esto funcionara bien, lo más importante 
+fue aprender a mantener las colecciones sincronizadas cada vez que se registraba, eliminaba o duplicaba un animal.
+Con las validaciones que implementamos tanto en los setters como en la 
+lógica de `ParqueFauna` dieron como resultado un menú muy sólido. Ahora el 
+sistema verifica cualquier dato incorrecto que ingrese el usuario,
+mostrando el error en pantalla sin que el programa se cierre de golpe.
 
 ---
 
