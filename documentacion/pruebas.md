@@ -32,9 +32,10 @@ Cada prueba cuenta con el caso, el resultado esperado y un espacio para colocar 
 - **Resultado esperado:** Registro exitoso
 - **Qué debe verse en la captura:** Mensaje «Animal registrado correctamente» (ID 1, Pato «Donald»).
 
-![Captura 1](capturas/captura_01.png)
+![Captura 1](Captura de pantalla 2026-12-07 225732.png)
 
-[Ver Captura 1](capturas/captura_01.png)
+[Ver Captura 1](Captura de pantalla 2026-12-07 225732.png)
+
 
 ## Prueba 2 — ID existente
 
