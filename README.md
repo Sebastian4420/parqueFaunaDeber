@@ -843,7 +843,8 @@ El menú se mantiene activo hasta seleccionar **0. Salir**. Una opción inválid
 
 ## 11. Pruebas de funcionamiento
 
-El detalle completo (procedimiento, resultado esperado y espacio para la captura de cada caso) está en [`documentacion/pruebas.md`](documentacion/pruebas.md). Las capturas de la ejecución se guardan en `documentacion/capturas/` como `captura_01.png` … `captura_16.png`.
+El detalle completo (procedimiento, resultado esperado y espacio para la captura de cada caso) 
+está en [`documentacion/pruebas.md`](documentacion/pruebas.md). Las capturas de la ejecución se guardan en `documentacion/capturas/` como `captura_01.png` … `captura_16.png`.
 
 ## 12. Preguntas de análisis
 
@@ -909,13 +910,7 @@ implemente las interfaces de sus capacidades y sobrescriba emitirSonido() y copi
 ParqueFauna no necesita cambios, porque trabaja con Animal y con las interfaces. La nueva especie se clasifica automáticamente 
 con instanceof en las listas de capacidades y en las estadísticas por tipo, ya que obtenerTipoAnimal() lo 
 hereda de su clase intermedia. Solo si se quiere registrar la nueva especie desde el teclado hay que agregar una opción 
-en la lista de especies del menú de Main. Ninguna clase del modelo ni del servicio se modifica.
-
-Una diferencia con tu versión anterior: en el repo de Sebastián el constructor de cada especie recibe seis parámetros, 
-y el atributo propio (por ejemplo, envergaduraAlas) lo fija la propia clase. Mi respuesta 1 menciona ese atributo propio 
-por categoría, lo que sigue siendo correcto.
-
----
+en la lista de especies del menú de Main.
 
 ## 13. Aportes de cada integrante
 
@@ -929,10 +924,6 @@ El trabajo se realizó en pareja y cada integrante realizó sus propios commits 
 > Las preguntas señaladas en la actividad se contestaron conjuntamente con los resultados obtenidos de forma equitativa.   
 > El historial de commits del repositorio permite verificar los cambios y aportes de cada integrante: [https://github.com/Sebastian4420/parqueFaunaDeber](https://github.com/Sebastian4420/parqueFaunaDeber).
 
-## 14. Conclusiones
-Aquí tienes la sección de conclusiones reescrita con un tono mucho más natural y directo, iniciando con la frase que solicitaste y enfocándose en los resultados prácticos de la actividad:
-
----
 
 ## 14. Conclusiones
 
